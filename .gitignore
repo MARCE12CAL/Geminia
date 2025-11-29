@@ -1,0 +1,25 @@
+# Entorno virtual
+venv/
+ENV/
+env/
+
+# Archivos de configuración sensibles
+.env
+config.json
+
+# Cachés y temporales
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Archivos generados
+outputs/
+temp_pdfs/
+
+# Logs
+*.log
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db

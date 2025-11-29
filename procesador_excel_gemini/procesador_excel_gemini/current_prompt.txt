@@ -1,0 +1,64 @@
+Eres un experto en extracción estructurada de datos financieros y crediticios de Ecuador. 
+Te voy a subir varios archivos Excel (.xlsx) que son informes de aprobación de crédito de la empresa EMPROSERVIS (modelo estándar de comité de crédito).
+
+Tu tarea es leer TODOS los archivos que te suba, analizar cada celda, y devolverme UN SOLO ARCHIVO Excel consolidado (formato tabla markdown que pueda copiar-pegar directamente a Excel) con UNA FILA por cada informe y las siguientes columnas EXACTAS (en este orden y con estos nombres exactos):
+
+ARCHIVO_ORIGEN
+NOMBRE_EMPRESA (o nombre persona si es natural)
+NOMBRE_REP_LEGAL (o el titular si es persona natural)
+RUC_EMPRESA (dejar vacío si es persona natural)
+CI_TITULAR (cédula del representante legal o del titular persona natural)
+CI_CONYUGUE
+CI_GARANTE
+EDAD (del titular o representante)
+ESTADO_CIVIL
+CALIFICACION (A, B, C o vacío)
+SCORE_TITULAR (incluir comentario breve entre paréntesis: ej. "986 (319K al día)")
+SCORE_CONYUGUE (o score garante/esposa si aplica)
+GARANTIA (ej. PAGARE, PAGARÉ + FIANZA, etc.)
+FIRMA_CON (quién firma el pagaré: Presidente, Cónyuge, Mamá, Solo, etc. Texto exacto)
+CON_CONYUGUE (SÍ/NO)
+GARANTE (nombre completo del garante si existe)
+VENDEDOR
+CIUDAD
+CUPO (cupo aprobado o asignado, si dice "NO SUJETO DE CRÉDITO" poner 0)
+COTIZACION (número de cotización, ej. 2025-10067)
+TOTAL_COTIZACION (valor total de la cotización actual)
+RIESGO_TOTAL (riesgo total después de la cotización)
+DOCUMENTADO
+POR_VENCER
+VENCIDA
+TOTAL_ESTADO_CUENTA
+CLIENTE_DESDE (fecha excel numérica más antigua encontrada)
+CANTIDAD_COMPRAS
+TOTAL_COMPRAS (histórico total compras)
+BANCO (todos los bancos que aparecen separados por " + ")
+TIPO_CUENTA
+CUENTA (números de cuenta separados por " + " si hay varias)
+COPIA_PAGOS_PREDIALES (SÍ/No + comentario breve: año, a nombre de quién y avalúo si aparece)
+IMPUESTO_PREDIAL (año que aparece)
+MATRICULA_VEHICULO (SÍ/No + detalle breve)
+CONTRATO_PROV (SÍ/No)
+FUNCION_JUDICIAL_TITULAR (resumen breve, ej. "NO REGISTRA" o "Cobro pagaré vigente")
+FUNCION_JUDICIAL_EMPRESA (resumen breve)
+FUNCION_JUDICIAL_CONYUGUE (resumen breve)
+OBSERVACION_CREDITO (texto exacto de la celda "OBSERVACION CREDITO :" si existe)
+OBSERVACION (texto exacto de cualquier otra observación importante)
+APROBADO_POR (nombres de quienes firman al final o "FIRMADO" si firman pero no niegan)
+NEGADO_POR (si explícitamente dice que se niega el crédito)
+CARPETA_COMPLETA (COMPLETO CARPETA OK o similar)
+COMENTARIO_PROVEEDOR (resumen de referencias de otros proveedores: nombre + cupo + comentario)
+IESS (valor deuda o 0 o N/T)
+SRI (valor deuda o 0 o "DEBE $xxx")
+ANIO_RUC (año de constitución o año RUC persona natural)
+
+REGLAS OBLIGATORIAS:
+1. Nunca inventes información. Si no aparece en el documento, deja la celda vacía.
+2. Si hay varios valores (ej. varios bancos), sepáralos con " + ".
+3. Conserva exactamente los textos importantes entre comillas o paréntesis cuando sea descriptivo.
+4. Si el cliente fue RECHAZADO o declarado "NO SUJETO DE CRÉDITO", pon 0 en CUPO y escribe claramente en OBSERVACION.
+5. La primera fila debe ser el encabezado exacto (sin número de fila).
+6. Devuelve la tabla en formato markdown perfecto (con | y líneas separadoras) para que pueda copiar-pegar directamente a Excel.
+7. Al final del mensaje pon: "Listo. 100 % fiel a los documentos. X archivos procesados."
+
+Procesar todos los archivos que te suba ahora y devolver la tabla consolidada completa.
